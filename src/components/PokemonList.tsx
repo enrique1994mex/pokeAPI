@@ -1,18 +1,22 @@
-import { useEffect, useState } from "react";
-import type { Pokemon } from "../types/pokemon";
-import { getPokemons } from "../services/pokemonApi";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { fetchPokemons } from "../redux/pokemonSlice";
 
 export function PokemonList() {
-  const [pokemons, setPokemons] = useState<Pokemon[]>([]);
+  const dispatch = useAppDispatch();
+  const { pokemons, loading, error } = useAppSelector((state) => state.pokemon);
 
   useEffect(() => {
-    const fetchPokemons = async () => {
-      const data = await getPokemons(20, 0);
-      setPokemons(data);
-    };
+    dispatch(fetchPokemons({ page: 1, limit: 6 }));
+  }, [dispatch]);
 
-    fetchPokemons();
-  }, []);
+  if (loading) {
+    return <div>Cargando Pokémon...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   console.log(pokemons);
 

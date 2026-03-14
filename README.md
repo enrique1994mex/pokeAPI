@@ -1,75 +1,186 @@
-# React + TypeScript + Vite
+# Pokémon Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada en **React + TypeScript** que consume la API pública de PokéAPI para visualizar Pokémon con paginación y búsqueda.
 
-Currently, two official plugins are available:
+El objetivo del proyecto es demostrar habilidades en desarrollo frontend moderno utilizando buenas prácticas, manejo de estado global y consumo de APIs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+# Demo del Proyecto
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+La aplicación permite:
 
-Note: This will impact Vite dev & build performances.
+* Visualizar Pokémon en tarjetas.
+* Mostrar **6 Pokémon por página**.
+* Navegar entre páginas mediante paginación.
+* Buscar Pokémon por nombre dentro de los resultados visibles.
+* Visualizar la aplicación de forma **responsive**.
 
-## Expanding the ESLint configuration
+Los datos se obtienen desde la API pública:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+https://pokeapi.co
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Tecnologías Utilizadas
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* **React**
+* **TypeScript**
+* **Redux Toolkit**
+* **Tailwind CSS**
+* **Vite**
+* **PokéAPI**
+
+---
+
+# Arquitectura del Proyecto
+
+El proyecto sigue una estructura modular para separar responsabilidades.
+
+```
+src
+ ├── components
+ │    ├── PokemonCard.tsx
+ │    ├── PokemonList.tsx
+ │    ├── Pagination.tsx
+ │    └── SearchBar.tsx
+ │
+ ├── pages
+ │    └── Home.tsx
+ ├── redux
+ │    ├── hooks.ts
+ │    ├── pokemonSlice.ts
+ │    └── store.ts
+ │
+ ├── services
+ │    └── pokemonApi.ts
+ |    └── pokemonMapper.ts
+ │
+ ├── types
+ │    └── pokemon.ts
+ │
+ ├── App.tsx
+ └── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Descripción
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**components**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Contiene los componentes visuales reutilizables de la aplicación.
+
+**pages**
+
+Páginas de la aplicación
+
+**redux**
+
+Implementa el estado global utilizando Redux Toolkit.
+
+**services**
+
+Contiene la lógica de consumo de la API externa.
+
+**types**
+
+Define las interfaces de TypeScript utilizadas en la aplicación.
+
+---
+
+# Funcionalidades Implementadas
+
+### Listado de Pokémon
+
+Los Pokémon se obtienen desde la API usando paginación (`limit` y `offset`).
+
+Cada tarjeta muestra:
+
+* Nombre
+* Imagen oficial del Pokémon
+
+---
+
+### Paginación
+
+Se implementó un sistema de paginación dinámico que:
+
+* Calcula el número total de páginas.
+* Muestra grupos de páginas numeradas.
+* Permite navegar entre páginas sin recargar la aplicación.
+
+---
+
+### Búsqueda
+
+Se incluye un buscador que permite filtrar Pokémon por nombre dentro de los resultados cargados.
+
+---
+
+### Diseño Responsivo
+
+La interfaz utiliza **Tailwind CSS** para crear un layout adaptable:
+
+* 2 columnas en pantallas pequeñas
+* 3 columnas en pantallas medianas o mayores
+
+---
+
+# Instalación y Ejecución Local
+
+1. Clonar el repositorio
+
 ```
+git clone <URL_DEL_REPOSITORIO>
+```
+
+2. Entrar al directorio del proyecto
+
+```
+cd pokemon-explorer
+```
+
+3. Instalar dependencias
+
+```
+npm install
+```
+
+4. Ejecutar la aplicación
+
+```
+npm run dev
+```
+
+5. Abrir el navegador en
+
+```
+http://localhost:5173
+```
+
+---
+
+# Scripts Disponibles
+
+```
+npm run dev
+```
+
+Inicia el servidor de desarrollo.
+
+```
+npm run build
+```
+
+Genera la versión de producción.
+
+```
+npm run preview
+```
+
+Previsualiza la versión de producción localmente.
+
+---
+
+# Autor
+
+Proyecto desarrollado como parte de una **prueba técnica para posición de Frontend Developer**.

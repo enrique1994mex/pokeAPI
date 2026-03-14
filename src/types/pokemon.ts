@@ -1,5 +1,6 @@
 export interface PokemonApiResponse {
   results: PokemonApiResult[]
+  count: number
 }
 
 export interface PokemonApiResult {

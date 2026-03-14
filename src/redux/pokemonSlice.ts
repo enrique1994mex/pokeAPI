@@ -9,6 +9,7 @@ interface PokemonState {
   error: string | null;
   page: number;
   limit: number;
+  total: number;
   search: string;
 }
 
@@ -18,6 +19,7 @@ const initialState: PokemonState = {
   error: null,
   page: 1,
   limit: 6,
+  total: 0,
   search: ""
 };
 
@@ -25,8 +27,11 @@ export const fetchPokemons = createAsyncThunk(
   "pokemon/fetchPokemons",
   async ({ page, limit }: { page: number; limit: number }) => {
     const offset = (page - 1) * limit;
-    const pokemons = await getPokemons(limit, offset);
-    return pokemons;
+    const data = await getPokemons(limit, offset);
+    return {
+      pokemons: data.results,
+      total: data.count
+    };
   }
 );
 
@@ -49,7 +54,8 @@ const pokemonSlice = createSlice({
       })
       .addCase(fetchPokemons.fulfilled, (state, action) => {
         state.loading = false;
-        state.pokemons = action.payload;
+        state.pokemons = action.payload.pokemons;
+        state.total = action.payload.total;
       })
       .addCase(fetchPokemons.rejected, (state) => {
         state.loading = false;
